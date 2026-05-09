@@ -1,0 +1,352 @@
+MediAssist Pro — Product Requirements Document   |   Confidential   |   College Mini Project 
+Page 1 of 9 
+ 
+MediAssist Pro 
+Your Smart Health Companion 
+ 
+ 
+ 
+PRODUCT REQUIREMENTS DOCUMENT (PRD) & TECH STACK 
+ 
+Version 1.0  •  College Mini Project  •  2025 
+ 
+Supported Languages: English  |  ह िंदी (Hindi)  |  मराठी (Marathi) 
+ 
+ 
+1. Executive Summary 
+MediAssist Pro is a multilingual (English, Hindi, Marathi) mobile application designed to bridge 
+the gap between patients and healthcare. The app leverages Artificial Intelligence to provide 
+medicine recommendations based on symptoms, prescription scanning using OCR, an in-app 
+medicine ordering system, and a premium telemedicine feature enabling one-on-one video 
+consultations with licensed doctors. 
+This document defines the complete Product Requirements and Technology Stack required to 
+build, test, and deploy MediAssist Pro as a college mini project. 
+ 
+2. Problem Statement 
+In India, especially in tier-2 and tier-3 cities, patients face several challenges: 
+• Lack of easy access to doctors for minor ailments. 
+• Difficulty identifying medicines from handwritten prescriptions. 
+• Language barriers — most medical apps are English-only. 
+• No unified platform to consult, buy, and manage medicines. 
+MediAssist Pro solves these problems through AI-powered symptom checking, multilingual 
+support, OCR-based prescription reading, and live doctor consultations. 
+ 
+MediAssist Pro — Product Requirements Document   |   Confidential   |   College Mini Project 
+Page 2 of 9 
+3. Goals & Objectives 
+3.1 Business Goals 
+• Build a working MVP for college mini project submission. 
+• Demonstrate practical use of AI, OCR, and real-time communication. 
+• Support 3 Indian languages to reach a wider user base. 
+3.2 Product Goals 
+• Provide accurate AI-based medicine recommendations for common illnesses. 
+• Enable users to scan and identify medicines from doctor prescriptions. 
+• Allow in-app ordering of recommended medicines with fast delivery. 
+• Offer premium video consultation with verified doctors. 
+ 
+4. Target Users & Personas 
+ 
+Persona Age Group Tech Literacy Primary Need 
+Ravi (Patient) 25–45 Medium Quick medicine advice for common 
+illness 
+Sunita (Parent) 35–55 Low–Medium Understanding child's prescription in 
+Marathi 
+Arjun (Student) 18–25 High Fast OTC medicine ordering 
+Dr. Priya (Doctor) 30–50 High Offer paid consultations remotely 
+ 
+ 
+5. Features & Functional Requirements 
+5.1 Feature 1 — AI Symptom Checker & Medicine Recommendation 
+The core feature allows users to describe their symptoms in any of the three supported 
+languages (English, Hindi, Marathi). The AI engine processes the input and recommends 
+suitable over-the-counter (OTC) medicines, dosage information, and when to consult a doctor. 
+Functional Requirements: 
+• FR-1.1: User can type or select symptoms from a predefined list. 
+• FR-1.2: Input supported in English, Hindi, and Marathi. 
+• FR-1.3: AI processes input and returns top 3–5 medicine recommendations. 
+• FR-1.4: Each recommendation includes: medicine name, purpose, dosage, side effects, 
+and disclaimer. 
+• FR-1.5: App must show a disclaimer: “This is not a substitute for professional medical 
+advice.” 
+MediAssist Pro — Product Requirements Document   |   Confidential   |   College Mini Project 
+Page 3 of 9 
+• FR-1.6: Option to add recommended medicines directly to cart. 
+5.2 Feature 2 — Prescription Scanner (OCR) 
+Users can upload a photo of their doctor-given prescription. The app uses OCR (Optical 
+Character Recognition) to extract medicine names and displays them with descriptions, pricing, 
+and purchase options. 
+Functional Requirements: 
+• FR-2.1: User can upload image from gallery or capture using camera. 
+• FR-2.2: OCR engine extracts text and identifies medicine names. 
+• FR-2.3: Identified medicines are displayed in a clean card UI. 
+• FR-2.4: Each medicine card shows: name, purpose, price, and availability. 
+• FR-2.5: User can add extracted medicines to cart for purchase. 
+• FR-2.6: Handle unclear/handwritten prescriptions with a fallback message. 
+5.3 Feature 3 — In-App Medicine Ordering 
+Users can order medicines discovered via symptom checker or prescription scan. Orders are 
+fulfilled and delivered within a set timeframe (e.g., 30–60 minutes for local areas). 
+Functional Requirements: 
+• FR-3.1: Cart management: add, remove, update quantity. 
+• FR-3.2: Address entry and delivery time estimate. 
+• FR-3.3: Payment integration: UPI, card, and cash on delivery. 
+• FR-3.4: Order tracking with real-time status updates. 
+• FR-3.5: Order history and re-order functionality. 
+5.4 Feature 4 — Premium Subscription & Doctor Video Consultation 
+Premium subscribers get access to one-on-one live video consultations with verified specialist 
+doctors. This feature uses WebRTC for real-time video and the subscription is managed via 
+Stripe/Razorpay. 
+Functional Requirements: 
+• FR-4.1: Subscription plans (Monthly / Yearly) with Razorpay integration. 
+• FR-4.2: Doctor listing with specialization, availability, and ratings. 
+• FR-4.3: Slot booking with calendar interface. 
+• FR-4.4: In-app video call using WebRTC / Agora SDK. 
+• FR-4.5: In-call chat, prescription sending, and session recording (with consent). 
+• FR-4.6: Post-consultation summary and doctor notes. 
+5.5 Feature 5 — Multilingual Support 
+• FR-5.1: App available in English, Hindi (ह िंदी), and Marathi (मराठी). 
+• FR-5.2: Language selection on onboarding and in settings. 
+• FR-5.3: All UI labels, error messages, and recommendations translated. 
+• FR-5.4: AI input and output in selected language. 
+ 
+MediAssist Pro — Product Requirements Document   |   Confidential   |   College Mini Project 
+Page 4 of 9 
+6. Non-Functional Requirements 
+ 
+Category Requirement 
+Performance App load time < 3 seconds; API response < 2 seconds 
+Security End-to-end encryption for video calls; HTTPS for all API calls; no plain-text 
+passwords 
+Scalability Backend designed to handle 10,000 concurrent users 
+Availability 99.5% uptime SLA for backend services 
+Privacy User health data stored securely; compliant with IT Act 2000 (India) 
+Accessibility Font size adjustable; high-contrast mode for visually impaired 
+ 
+ 
+7. User Flow Diagrams (Described) 
+7.1 Onboarding Flow 
+Launch App → Select Language (English / Hindi / Marathi) → Sign Up / Log In (Phone OTP or 
+Email) → Profile Setup (Name, Age, City) → Home Screen 
+7.2 Symptom Checker Flow 
+Home → Tap “Check Symptoms” → Type/Select Symptoms → AI Processes Input → View 
+Medicine Recommendations → Add to Cart / Order Now 
+7.3 Prescription Scanner Flow 
+Home → Tap “Scan Prescription” → Upload / Capture Image → OCR Extraction → View 
+Identified Medicines → Add to Cart → Checkout 
+7.4 Premium Consultation Flow 
+Home → Tap “See a Doctor” → Subscribe to Premium (if not subscribed) → Browse Doctors → 
+Book Slot → Join Video Call → Post-Call Summary 
+ 
+8. Recommended Tech Stack 
+Below is the complete technology stack recommended for building MediAssist Pro. This is 
+optimized for a college project with free/open-source tools where possible, and easy 
+deployment. 
+8.1 Frontend (Mobile App) 
+ 
+MediAssist Pro — Product Requirements Document   |   Confidential   |   College Mini Project 
+Page 5 of 9 
+Technology Purpose Why Chosen 
+React Native (Expo) Cross-platform iOS & Android 
+app 
+Single codebase for both platforms, 
+huge community, free 
+React Navigation v6 Screen routing & navigation Standard navigation library for React 
+Native 
+i18next + react-i18next Multilingual support 
+(EN/HI/MR) 
+Industry-standard i18n library, easy 
+JSON translation files 
+Zustand / Redux Toolkit Global state management Lightweight, easy to learn for mini 
+projects 
+React Native Paper Material Design UI 
+components 
+Pre-built accessible components, fast 
+UI development 
+Expo Camera / Image 
+Picker 
+Prescription image capture & 
+upload 
+Built-in Expo module, no extra native 
+setup required 
+Agora RTC SDK Real-time video calls Free tier available, easy React Native 
+integration 
+ 
+8.2 Backend (Server & API) 
+ 
+Technology Purpose Why Chosen 
+Node.js + Express.js REST API server Fast, lightweight, JavaScript 
+everywhere 
+Python FastAPI AI/ML microservice for 
+symptom checker 
+Best for ML model serving, async 
+support 
+PostgreSQL Primary relational database Reliable, structured data for 
+users/orders/prescriptions 
+Redis Session caching & rate limiting Fast in-memory store, improves API 
+performance 
+Firebase Auth Phone OTP & Email 
+authentication 
+Free tier, easy SDK, handles auth 
+securely 
+Socket.io Real-time notifications & chat Simple real-time communication over 
+WebSockets 
+ 
+8.3 AI & Machine Learning 
+ 
+Technology Purpose Why Chosen 
+OpenAI GPT-4o API Symptom analysis & medicine 
+recommendation 
+State-of-the-art NLP, multilingual, 
+reliable output 
+MediAssist Pro — Product Requirements Document   |   Confidential   |   College Mini Project 
+Page 6 of 9 
+Google Cloud Vision API OCR for prescription scanning Best OCR accuracy for handwritten & 
+printed text 
+LangChain (Python) Prompt chaining for medical AI 
+pipeline 
+Simplifies complex AI workflows 
+IndicNLP / Google 
+Translate API 
+Hindi & Marathi language 
+processing 
+Handles Devanagari script accurately 
+ 
+8.4 Payments & Subscriptions 
+ 
+Technology Purpose Why Chosen 
+Razorpay SDK Medicine ordering payments & 
+subscriptions 
+India-focused, supports 
+UPI/Cards/Wallets, free sandbox 
+Razorpay Subscriptions 
+API 
+Premium plan billing Built-in recurring billing, webhook 
+support 
+ 
+8.5 DevOps & Deployment 
+ 
+Technology Purpose Why Chosen 
+Render.com / Railway.app Backend deployment Free tier available, supports Node.js & 
+Python 
+Supabase Managed PostgreSQL + 
+Storage 
+Free tier, easy setup, includes file 
+storage for prescriptions 
+Cloudinary Prescription image storage & 
+CDN 
+Free tier, optimizes images 
+automatically 
+GitHub Actions CI/CD pipeline Free for public repos, automates tests 
+& deployments 
+Expo EAS Build Mobile app build & distribution Official Expo build service for APK/IPA 
+generation 
+ 
+ 
+9. System Architecture Overview 
+MediAssist Pro follows a microservices-inspired architecture with two main backend services: 
+• Node.js API Server: Handles user auth, orders, prescriptions, doctor bookings, and 
+payment webhooks. 
+• Python FastAPI AI Service: Handles symptom analysis using GPT-4o and OCR using 
+Google Cloud Vision. 
+MediAssist Pro — Product Requirements Document   |   Confidential   |   College Mini Project 
+Page 7 of 9 
+The mobile app communicates with both services via REST APIs over HTTPS. Real-time 
+features (chat, notifications) use Socket.io. Video calls are routed through Agora's peer-to-peer 
+network directly between client devices, reducing server load. 
+Data Flow Summary: 
+• User inputs symptom → React Native app → FastAPI AI service → GPT-4o API → 
+Structured response → App UI 
+• User uploads prescription → App → Cloudinary (image storage) → FastAPI → Google 
+Vision OCR → Medicine list → App UI 
+• User orders medicine → App → Node.js API → PostgreSQL → Razorpay payment → 
+Order confirmation 
+• Premium user books doctor → Node.js API stores slot → Push notification → Agora 
+video call session 
+ 
+10. Database Schema (Key Tables) 
+ 
+Table Key Fields 
+users id, name, phone, email, language_pref, is_premium, created_at 
+medicines id, name, name_hi, name_mr, category, price, stock, description 
+orders id, user_id, items (JSON), total, status, delivery_address, created_at 
+prescriptions id, user_id, image_url, extracted_medicines (JSON), scanned_at 
+doctors id, name, specialization, rating, availability_slots (JSON), is_verified 
+consultations id, user_id, doctor_id, slot_time, agora_channel, status, notes 
+subscriptions id, user_id, plan, start_date, end_date, razorpay_sub_id, status 
+ 
+ 
+11. API Endpoints (Key Routes) 
+ 
+Method Endpoint Description 
+POST /api/auth/login Login with phone OTP or email 
+POST /api/symptoms/analyze AI symptom analysis & medicine recommendation 
+POST /api/prescriptions/scan Upload & OCR prescription image 
+GET /api/medicines/search Search medicines by name or category 
+POST /api/orders/create Create new medicine order 
+GET /api/orders/:id Get order status & tracking 
+MediAssist Pro — Product Requirements Document   |   Confidential   |   College Mini Project 
+Page 8 of 9 
+GET /api/doctors/list List available doctors with filters 
+POST /api/consultations/book Book a doctor consultation slot 
+POST /api/subscriptions/create Create premium subscription via Razorpay 
+GET /api/users/profile Get user profile & subscription status 
+ 
+ 
+12. Development Milestones 
+ 
+Week Milestone Deliverables 
+Week 1–2 Project Setup & Auth Repo setup, React Native boilerplate, Firebase Auth, i18n 
+(EN/HI/MR), DB schema 
+Week 3–4 Symptom Checker FastAPI AI service, GPT-4o integration, symptom input UI, 
+recommendation cards 
+Week 5–6 Prescription Scanner Google Vision OCR integration, image upload, medicine 
+extraction UI 
+Week 7–8 Medicine Ordering Cart UI, Razorpay payment, order management, order 
+tracking 
+Week 9–10 Premium & Video Call Subscription flow, Agora video call, doctor listing & booking 
+Week 11–12 Testing & Polish Bug fixes, UI polish, performance testing, final APK build 
+ 
+ 
+13. Risks & Mitigations 
+ 
+Risk Impact Mitigation 
+OCR inaccuracy on handwritten 
+prescriptions 
+High Add manual correction UI; show confidence score 
+AI recommending wrong 
+medicine 
+Critical Always show disclaimer; limit to OTC medicines 
+only 
+Razorpay free tier limitations Medium Use sandbox for demo; document production 
+setup steps 
+Agora SDK complexity Medium Use Agora’s pre-built UI Kit for faster integration 
+Hindi/Marathi translation errors Medium Use native speaker review or professional 
+translation service 
+ 
+MediAssist Pro — Product Requirements Document   |   Confidential   |   College Mini Project 
+Page 9 of 9 
+ 
+14. Legal & Compliance Notes 
+• The app must display a clear medical disclaimer on every recommendation screen. 
+• Only OTC (Over-The-Counter) medicines should be recommendable by AI. Prescription-
+only medicines (Rx) must require a valid prescription upload. 
+• Doctor profiles must be verified (MCI registration number validation for production). 
+• User health data must be encrypted at rest (AES-256) and in transit (TLS 1.3). 
+• The app must comply with India’s IT Act 2000 and the Personal Data Protection Bill 
+guidelines. 
+• Video consultation recordings require explicit user consent before storage. 
+ 
+15. Glossary 
+ 
+Term Definition 
+OCR Optical Character Recognition — technology to extract text from images 
+OTC Over-The-Counter — medicines available without prescription 
+WebRTC / Agora Real-time communication technology used for video calls 
+i18n Internationalization — process of making an app support multiple 
+languages 
+MVP Minimum Viable Product — basic working version of the app 
+API Application Programming Interface — how different software components 
+communicate 
+ 
+ 
+MediAssist Pro — PRD v1.0 | Prepared for College Mini Project Submission 
+This document is confidential and intended for academic use only. 
